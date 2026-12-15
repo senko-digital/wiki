@@ -171,7 +171,7 @@ We do not directly sell software licenses at this time. However, if you wish to 
 All of our virtual servers use KVM (Kernel-based Virtual Machine) virtualization technology. KVM enables robust isolation between customers, ensuring strong security, reliable performance, and hardware-level virtualization features. This approach allows each VPS to function like a separate, fully independent server with its own resources.
 
 ### Do you allow virtualization inside VPS (nested virtualization)?
-At this time, nested virtualization is enabled only on our DE-RZ9 and DE-STORAGE plan lineups. This restriction exists because nested virtualization significantly increases CPU load, causes issues with live migrations, and therefore is not supported on other lineups for performance and stability reasons.
+No. Nested virtualization is disabled on all of our plan lineups to ensure a higher level of security and protection against potential vulnerabilities.
 
 ## Backups & Data Management
 
