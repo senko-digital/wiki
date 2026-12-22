@@ -41,6 +41,8 @@ In the time fields, you need to specify the values that are most convenient for 
 
 For example, to execute a command every day at 4 AM, you would need to specify the following values:
 
+Use `0 4 * * *`: minute `0`, hour `4`, and `*` in the day, month, and weekday fields. Check the next run time shown by the panel; it may use a different timezone from your device.
+
 ![restart server at 4am](/images/panel/schedules/4am-restart.png){data-zoomable}
 
 For setting up the schedule time, we recommend using **[Crontab.online](https://crontab.online/ru/)**
@@ -74,3 +76,5 @@ Since by default only one backup is provided for each server, when executing thi
 :::
 
 It's recommended to leave the "ignored files" field empty.
+
+A locked backup cannot be replaced automatically. Check available backup slots and the result of the first scheduled run.
