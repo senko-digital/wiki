@@ -23,6 +23,8 @@ Quick guide for configuring the `server.properties` file of a Minecraft game ser
 
 The server.properties configuration file controls the basic settings of a Minecraft server. Here's a description of each parameter:
 
+Stop the server before editing, save the file, then start it again. These are common Java Edition settings, not a complete list for every release. Available properties and defaults vary by version; see the [Paper reference](https://docs.papermc.io/paper/reference/server-properties/). A value of `false` disables the option unless its description says otherwise. Changes to world-generation settings do not regenerate an existing world.
+
 ### `enable-jmx-monitoring=false`
 Enables monitoring via JMX (Java Management Extensions) for server management.
 
@@ -52,7 +54,7 @@ Defines world generation parameters, used with some world types.
 
 ### `enforce-secure-profile=true`
 
-Requires a secure profile for players (additional verification).
+Requires a player profile public key signed by Mojang.
 
 ### `level-name=world`
 
@@ -112,11 +114,11 @@ Enables server status display.
 
 ### `allow-flight=false`
 
-Allows players to fly (only if set in mods or in creative mode).
+When `true`, prevents kicks for flying in survival mode. It does not grant flight; creative and spectator flight work separately.
 
 ### `initial-disabled-packs=`
 
-List of disabled resources when starting the server.
+Data packs disabled when creating a new world.
 
 ### `broadcast-rcon-to-ops=true`
 
@@ -126,9 +128,9 @@ Allows sending RCON messages to server operators.
 
 Sets the chunk loading radius for players.
 
-### `server-ip=0.0.0.0`
+### `server-ip=`
 
-IP address on which the server will listen for connections (default on all interfaces).
+Leave empty to listen on all available interfaces, unless your hosting configuration requires a specific address.
 
 ### `resource-pack-prompt=`
 
@@ -156,7 +158,7 @@ Operator permission level (maximum - 4).
 
 ### `prevent-proxy-connections=false`
 
-Prevents connections through proxies (protection against bots and DDoS).
+Adds an IP check during account authentication. It can reject some proxy or VPN connections, but is not DDoS protection.
 
 ### `hide-online-players=false`
 
@@ -180,7 +182,7 @@ Password for RCON access.
 
 ### `player-idle-timeout=0`
 
-Player idle time before automatic kick (0 - no limit).
+Idle time in minutes before a player is kicked. `0` disables the timeout.
 
 ### `debug=false`
 
@@ -192,7 +194,7 @@ Forcibly switches players to the server's game mode upon joining.
 
 ### `rate-limit=0`
 
-Time limit between packets from a single client (0 - no limit).
+Packet rate limit per client, in packets per second. `0` disables the limit.
 
 ### `hardcore=false`
 
@@ -220,7 +222,7 @@ Permission level for executing commands by functions (minimum - 1, maximum - 4).
 
 ### `initial-enabled-packs=vanilla`
 
-Initial resource packs enabled on the server.
+Data packs enabled when creating a new world.
 
 ### `level-type=minecraft\:normal`
 
@@ -236,7 +238,7 @@ Enables hostile mob spawning.
 
 ### `enforce-whitelist=false`
 
-Forcibly enables the white list for all connections.
+When `true`, removes connected players who are no longer allowed after the whitelist is reloaded. Enable the whitelist separately with `white-list=true`.
 
 ### `spawn-protection=16`
 
@@ -248,4 +250,4 @@ SHA-1 hash of the resource pack to verify its integrity.
 
 ### `max-world-size=29999984`
 
-Maximum world size in blocks.
+Maximum world-border radius in blocks, measured from the centre.
